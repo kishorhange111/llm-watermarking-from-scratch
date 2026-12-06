@@ -32,7 +32,7 @@ SCHEMES = {"none": None, "kgw_d1": KGW(delta=1.0), "kgw_d2": KGW(delta=2.0),
 def prompts_from_wikitext(tok, n, plen):
     from datasets import load_dataset
 
-    ds = load_dataset("wikitext", "wikitext-103-raw-v1", split="test")
+    ds = load_dataset("Salesforce/wikitext", "wikitext-103-raw-v1", split="test")
     out = []
     for t in ds["text"]:
         ids = tok(t.strip(), add_special_tokens=False).input_ids
